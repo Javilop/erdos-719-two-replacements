@@ -1,6 +1,6 @@
 # Two private replacements in every rank
 
-**Javi Lopez · 18 December 2026** · [Article](paper.pdf) · [TeX](paper.tex) · [Verification workflow](https://github.com/Javilop/erdos-719-two-replacements/actions/workflows/verify.yml)
+**Javi Lopez · 18 December 2026** · [Article](paper.pdf) · [TeX](paper.tex) · [Lean 4](LEAN.md) · [Verification workflow](https://github.com/Javilop/erdos-719-two-replacements/actions/workflows/verify.yml)
 
 Let F be any finite family of distinct k-sets, k ≥ 3. Two sets touch if they share k − 1 points. A packing consists of pairwise avoiding sets. A private replacement touches exactly one member of a fixed maximum packing M and lies outside M.
 
@@ -21,7 +21,7 @@ python3 -B checks/verify.py
 sha256sum --check SHA256SUMS
 ```
 
-The [checks](checks/README.md) require Python 3.10 or later and its standard library. On macOS use `shasum -a 256 -c SHA256SUMS`. [SHA256SUMS](SHA256SUMS) records the source files, PDF and finite test record. The mathematical argument is written in the article. The programs test finite instances and negative controls. They do not certify the universal proof in a theorem prover.
+The [checks](checks/README.md) require Python 3.10 or later and its standard library. On macOS use `shasum -a 256 -c SHA256SUMS`. [SHA256SUMS](SHA256SUMS) records the source files, PDF and finite test record. The [Lean 4 supplement](LEAN.md) proves the exchange lemma, Theorem 1 for every k ≥ 3 and the conditional decomposition result. It gives alternative arguments for the orientation and the payment rule. The example in Section 9 is checked separately in Python.
 
 ## Attribution and licensing
 
