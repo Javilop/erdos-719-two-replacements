@@ -26,3 +26,7 @@ The [checks](checks/README.md) require Python 3.10 or later and its standard lib
 ## Attribution and licensing
 
 Javi Lopez directed the research with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests, and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for code](LICENSE), and [CC BY 4.0 for text and data](LICENSE-DATA).
+
+## Correction to the comparison
+
+The correction in version 1.1.1 concerns the comparison with [Aharoni and Zerbib, Conjecture 1.10](https://arxiv.org/abs/1611.07497). For rows of size *j*, the factor *j* − 1 used for Erdős–Sauer coincides with their conjectured factor ⌈(*j* + 1)/2⌉ for *j* = 3 and 4. Their factor is smaller from *j* = 5 on. The inequalities proved here and the formal statements are unchanged.
