@@ -1,0 +1,24 @@
+direct pairwise clash checks 3141
+direct families, k 3 packing 1 cases 18
+direct families, k 3 packing 2 cases 256
+direct families, k 4 packing 1 cases 35
+direct families, k 4 packing 2 cases 850
+direct families, k 4 packing 3 cases 4096
+full and long-donor examples 24
+double donor 28
+grouped double 200
+long 12
+long donor 12
+poor 13776
+safe double 427
+three or more marks 12
+two marks 306
+five owners, normalized assignments 331776
+five owners, cycle cores 85472
+five owners, theta cores 1040
+disjoint theta cores in one selection 500
+additional direct set tests 928
+five-owner obstruction, selections checked 16
+common-core lifts 4
+tampered five-owner tables rejected 11
+malformed two-option menus rejected 7

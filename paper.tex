@@ -1,0 +1,475 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=32mm,right=32mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Two private replacements in every rank},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.15}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-two-replacements}{\texttt{github.com/Javilop/erdos-719-two-replacements}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Two private replacements\\in every rank\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+For a packing by $k$-sets with no shared face, a private replacement
+meets just one packing member in a face. We prove that two private
+replacements per member of a maximum packing suffice for the
+integral bound $\tau\le(k-1)\nu$, for all $k\ge3$. Both replacements
+may use the same face. The exchange step uses a multigraph on
+unordered triples. In a component with more edges than vertices,
+its core consists of three paths between two branch vertices.
+Parity selects the two paths that can end together. A second
+argument groups the cases in which only one usable replacement
+survives. We give a five-owner example showing the sharpness of
+the exchange hypothesis.
+
+\sect{1}{The covering theorem}
+Let $\F$ be any finite family of distinct $k$-sets, $k\ge3$.
+A \emph{face} has size $k-1$. Two members \emph{touch} if
+they share a face, and \emph{avoid} one another otherwise.
+A packing consists of pairwise avoiding members.
+Write $\nu$ for the maximum packing size and $\tau$ for the
+fewest faces meeting every member of $\F$ by inclusion.
+
+Fix a maximum packing $M$, $m=|M|$. Call the packing members
+\emph{rows}. A member outside $M$ is \emph{private} to a row
+$U$ when $U$ is the only row it touches.
+Let $p$ count rows with fewer than two private members.
+
+\heading{Theorem 1}
+For every such packing,
+\[
+                     \tau\le (k-1)m+p .
+\]
+In particular $p=0$ suffices for the bound of Aharoni and
+Zerbib~\cite[Conjecture 1.10]{az}. Section~8 records the extra
+savings, which can also compensate for positive $p$.
+
+\newsec{2}{An exchange with any number of owners}
+Davis and contributors~\cite{exch,multi} use private replacements
+at distinct faces. The four-set argument in~\cite[Lemma 6]{four}
+also handles several replacements through one face, by considering
+up to four simultaneous choices. Here there is no bound on
+the number of choices to be made simultaneously.
+
+\heading{Lemma 2}
+For a packing $M$, let $T\in\F\ol M$ and call the rows touching
+$T$ its owners. Suppose each owner has two distinct private
+members which touch each other and avoid $T$. Then
+one can choose one of the two at each owner so that the chosen
+members avoid one another. Consequently these hypotheses are
+impossible for a maximum packing.
+
+\heading{Coordinates}
+We separate the selection argument from maximality. For that
+argument it suffices that the two options at each row touch each
+other. For a maximum packing, all private members of one row
+touch pairwise, since otherwise two could replace the row.
+
+Write the owners as
+\[
+                        U_i=T-a_i+x_i ,
+\]
+where $a_i\in T$, $x_i\notin T$ and a sign with a point denotes
+deletion or insertion. The $a_i$ are distinct, as are the $x_i$,
+since repetition of either gives two touching rows. Every private
+option at $U_i$ avoiding $T$ is of the form
+\[
+             P_i=(T\ol\{a_i,d_i\})\cup\{x_i,y_i\},
+     \qquad d_i\in T-a_i,\quad y_i\notin T+x_i .
+\]
+Indeed it must retain $x_i$ and introduce another outside point.
+
+Give $a_j$ and $x_j$ the same symbol $j$ for each owner $j$.
+Give all remaining inside and outside points distinct fresh
+symbols. The code of $P_i$ is $(i,j,l)$, where $j$ names $y_i$
+and $l$ names $d_i$. Its three symbols are distinct. In particular
+$y_i=x_j$ together with $d_i=a_j$ would make $P_i$ touch $U_j$.
+Two options at one row agree in exactly one of their last two
+symbols, since they are distinct and touch each other.
+
+\newsec{3}{From contact to a labelled multigraph}
+\heading{Contact rule}
+Two options at different owners touch exactly when their codes
+are related by exchanging the first coordinate with the second
+or the first with the third.
+
+To see this, compare their two points outside $T$. With none
+in common they cannot touch. With just one in common, contact
+requires equal omitted pairs in $T$. Hence $d_i=a_j$ and
+$d_j=a_i$. Privacy rules out either cross equality $y_i=x_j$
+or $y_j=x_i$, leaving $y_i=y_j$. This exchanges the first and
+third coordinates.
+
+With both outside points in common we have $y_i=x_j$ and
+$y_j=x_i$. For contact the omitted pairs must intersect.
+Since the cross omissions $d_i=a_j$ and $d_j=a_i$ are forbidden,
+we need $d_i=d_j$. This exchanges the first two coordinates.
+In each case the indicated equalities suffice.
+
+\heading{The graph}
+Construct a multigraph $G$. Its vertices are the unordered
+triples underlying the codes. Each owner $i$ gives one edge,
+labelled $i$, joining the vertices of its two options. The
+endpoints are distinct and share exactly two symbols, one of
+them $i$. No edge label occurs twice. Each vertex has degree
+at most three, since each incident edge has a different label
+among its three symbols. Parallel edges are allowed.
+
+Selecting an option directs the edge towards the corresponding
+vertex. Only edges directed into the same vertex can conflict.
+Even there it is enough for the incoming codes to have the
+same parity as permutations of that triple, since the contact
+rule uses transpositions. Fix any order of the symbols to read
+this parity.
+
+\heading{Lemma 3}
+Such an orientation always exists. It can be chosen with at most
+one incoming edge at every vertex, except possibly one vertex
+per connected component. At that vertex two incoming edges of
+the same parity are allowed.
+
+\newsec{4}{A count of symbols and the orientation}
+\heading{Proof of Lemma 3}
+In any connected subgraph on $v\ge2$ vertices, start at a chosen
+vertex and add vertices in the order of a rooted spanning tree,
+parents first. The union of the triples has size at most $v+2$.
+In case of equality the last vertex introduces a symbol appearing
+only there, hence unavailable as an edge label in the subgraph.
+As labels are distinct, the number of edges is at most $v+1$.
+
+No bridge of a component can separate two parts each containing
+a cycle. Indeed its endpoints share two symbols. One labels the
+bridge, and the other labels at most one edge in the entire
+graph. In one of the two parts neither is an internal edge label.
+If this part has $w$ vertices and a cycle, it has at least $w$
+internal labels. Together with the two shared symbols this forces
+equality in the bound $w+2$. Start the tree order at the endpoint
+of the bridge in this part. The last new symbol is neither of
+the shared symbols and cannot label an internal edge. This is
+a contradiction. Here $w\ge2$ because the graph has no loops.
+
+In a tree orient away from a root. In a unicyclic component
+orient the cycle consistently, including a cycle of length two,
+and direct the branches outwards. In a component with $v+1$
+edges strip off leaves and keep that same outward rule for them.
+The core has minimum degree two, maximum degree three and exactly
+two vertices of degree three by the degree sum. Following the
+degree-two chains from these two vertices gives either three
+paths between them or two cycles joined by a path. The latter
+has a bridge of the excluded kind.
+
+At one branch vertex two of its three codes have the same
+parity. Direct those two paths towards that vertex and the third
+the other way.\hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.76cm,>=stealth]
+ \draw[very thick,sea,->] (3.85,0.12) to[bend right=31] (0.15,0.12);
+ \draw[very thick,ink,->] (0.18,0) -- (3.82,0);
+ \draw[very thick,sea,->] (3.85,-0.12) to[bend left=31] (0.15,-0.12);
+ \fill[ink] (0,0) circle (2.4pt) (4,0) circle (2.4pt);
+ \node[anchor=east,sea] at (-0.12,0) {\small Same parity};
+ \node[anchor=west] at (4.12,0) {\small One arrival};
+\end{tikzpicture}
+
+{\small The three paths after suppressing vertices of degree two.}
+\end{center}
+
+\heading{End of Lemma 2}
+The selection given by Lemma~3 has no contacts. Replace the owners
+by their selected options and add $T$. Privacy keeps the other rows
+untouched, giving a packing of size $m+1$.\hfill$\square$
+
+\newsec{5}{Buying faces at a single row}
+We prove Theorem~1. Buying a face covers all members containing
+it. A \emph{mark} at $U$ is a point $a$ for which $U-a$ is shared
+with some private member. Any two private members of $U$ touch.
+Thus if there are at least two marks, every private member has
+the same added point $y$. Indeed different omissions force the
+added point to agree, and each omission can be compared with
+a different one.
+
+Our payments cover the rows and all their private members.
+For a member $T$ left uncovered we will exhibit, at each owner,
+either two private options avoiding $T$ or one such option
+which conflicts with no option at any other owner.
+
+\heading{Fewer than two private members}
+Buy all $k$ faces of the row. Its cost is charged to $(k-1)+1$.
+
+\heading{At least two marks}
+Call the $k$-subsets of $U+y$ the top at $U$. A pair in the
+top can be covered by one common face. For at least three marks
+cover the entire top by pairing, using any face for a final
+singleton. This costs $\lceil(k+1)/2\rceil\le k-1$.
+
+For exactly two marks buy the two marked faces. Pair the $k-2$
+other members of the top, at total cost including those faces
+of $2+\lceil(k-2)/2\rceil\le k-1$ for $k\ge4$. For $k=3$ the
+fourth triple of the top cannot belong to $\F$. It shares its
+three pairs respectively with the row and its two private
+members. A second owner would touch one of these three, and
+without a second owner it would be private, a third mark.
+Thus the two marked faces suffice.
+
+An uncovered $T$ touching $U$ now avoids at least two private
+members. Indeed $T$ is outside the top. It can touch $U$ and
+$U-a+y$ only through $U-a$, by counting their common points
+and using $T\not\subseteq U+y$. At most one mark can be used
+this way, and neither can be used at a row with exactly two.
+
+\newsec{6}{Several replacements through the same face}
+The remaining rows have the form $U=H+d$ with all their private
+members $H+z$ for distinct points $z$ outside $U$. We call such
+a row a book, with base $H$. There are at least two private
+members here. For a \emph{long} book with three or more, buying
+$H$ alone suffices locally. Every uncovered neighbor of $U$ has
+the form $U-b+w$ where $b\in H$ and $w\notin U$, and touches
+at most one of these private members.
+
+Consider a \emph{double} book with private members $H+e,H+f$.
+Buying all faces of $U$ except $U-b$ for some $b\in H$ costs
+$k-1$. Any uncovered neighbor $T=U-b+w$ avoids both private
+members unless $w\in\{e,f\}$.
+
+\heading{When the surviving option can conflict}
+Take $T=U-b+e$. The one surviving option is $H+f$.
+In the coordinates of Section~2 its owner $U$ omits $e$ from
+$T$ and adds $b$. The option has outside tip $f$ and deletes $d$.
+Exchanging the first and third symbols would require another
+owner omitting $d$ from $T$. Such a row contains $T-d$, so it
+would touch the private member $H+e$ of $U$.
+
+Exchanging the first two symbols requires an owner adding $f$
+and a private option there deleting $d$ and adding $b$.
+Consequently, for some $c\in H-b$,
+\[
+           V=(U\ol\{b,c\})\cup\{e,f\}\in M,
+           \qquad V-d+b\text{ is private to }V .             \tag{1}
+\]
+Indeed the other owner omits neither $e$ nor $d$, so it omits
+a point $c$ of $H-b$. Thus it is $T-c+f=V$, with the conflicting
+option $T-c-d+f+b=V-d+b$. The same condition results for $w=f$.
+
+Call $b$ safe if (1) fails for every such $c$. If possible choose
+a safe $b$ for the omitted face. Then any solitary option we
+need at this book has no conflict at any other owner.
+
+\newsec{7}{Grouping the double books without a safe point}
+Suppose no $b$ is safe. For fixed $U$ the pairs $\{b,c\}$
+giving rows $V$ in (1) are pairwise disjoint, since overlapping
+distinct pairs would give touching rows. Thus they partition
+$H$, and both $V-d+b$ and $V-d+c$ are private to $V$ for
+each such pair. This case requires odd $k$.
+
+Put $J=H\cup\{e,f\}$. Adjoining the pair $\{e,f\}$ gives a
+partition of $J$ into $(k+1)/2$ pairs $P$. For every pair the row
+\[
+                        R_P=(J\ol P)+d
+\]
+is in $M$ and has both $(J\ol P)+z$, $z\in P$, as private
+members. In particular it is a double or long book. These
+rows comprise the group indexed by $(J,d)$. The pairs in the
+partition are determined by $M$, since any two distinct pairs
+giving rows of $M$ must be disjoint.
+
+Every double book in this group has no safe point, as all
+other pairs supply (1) at both their points. Such a double
+determines the same $J,d$ by its base and its two private
+members. In particular it belongs to exactly one group.
+A long book may occur in several.
+
+\heading{Payment}
+In each group select one long book if there is one, otherwise
+any row. Call it the donor $R_Q$ and buy all its faces, only
+once if selected repeatedly. For each double book $R_P$ in
+this group other than the donor buy all its faces except those
+obtained by deleting either point of $Q$. This costs $k-2$
+and includes its base.
+
+An uncovered $T$ touching $R_P$ must delete a point $b$ of $Q$
+from $R_P$. If it adds $z\in P$ it contains the donor face
+$R_Q-z'$, where $P=\{z,z'\}$. Hence it avoids both private
+members of $R_P$. Long books that are never donors still buy
+just their bases.
+
+\newsec{8}{The cost and the application to Erdős--Sauer}
+Each group contains a double book and at least two rows.
+Consequently at least one double book in it pays $k-2$.
+These savings are distinct between groups and pay the excess
+of every donor above $k-1$. The sum of the costs is therefore
+at most $(k-1)m+p$.
+
+If a member were uncovered, fix all solitary options from
+Section~6. They cannot conflict with each other or any of the
+other options. At every remaining owner choose two options
+avoiding the member, apply the orientation argument of
+Sections~2--4 on just those owners, and use the same augmentation.
+This proves Theorem~1.\hfill$\square$
+
+\heading{A quantitative form}
+Let $s$ count doubles paying $k-2$, $h$ distinct donors and
+$\ell$ long books never selected as donors. Let $n_2,n_3$
+count rows with exactly two and with at least three marks,
+respectively. The construction gives $s\ge h$ and
+\[
+ \begin{split}
+ \tau \le {} &(k-1)m+p-(s-h)-(k-2)\ell \\
+             &-\max(0,\lfloor(k-2)/2\rfloor-1)n_2
+              -(\lfloor(k-1)/2\rfloor-1)n_3 .
+ \end{split}
+\]
+This follows by subtracting the costs in Sections~5--7 from
+$k-1$. In even rank $k$ there are no donors.
+
+\heading{Corollary}
+For an $r$-uniform hypergraph on $n$ vertices with $r\ge2$,
+take $\F$ to be the vertex sets of its complete $(r+1)$-vertex
+subgraphs and $k=r+1$. If the right side is at most $rm$,
+the bound of Erdős and Sauer~\cite{er,bloom} holds for this
+hypergraph. Indeed deleting a cover destroys every such simplex.
+For $a$ original edges, $a-\tau\le\ex_r(n,\K)$. The $m$ packed
+simplices and leftover single edges then give $a-rm\le\ex_r(n,\K)$
+complete pieces. This covers the stated class of hypergraphs.
+
+\newsec{9}{A sharp example for simultaneous choice}
+For five owners it does not suffice in Lemma~2 to have two
+options at each owner except one. This statement concerns the
+selection step alone.
+
+Take $T=\{a_1,\ldots,a_5\}$, five distinct new points $x_i$,
+and $U_i=T-a_i+x_i$ as in Section~2. Include $T$, the five
+$U_i$ and exactly the following additional sets. Each entry
+$(j,l)$ in row $i$ denotes $U_i-a_l+x_j$.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+i & \multicolumn{2}{c}{(j,l)}\\
+\midrule
+1 & (2,3) & (2,4)\\
+2 & (3,1) & (5,1)\\
+3 & (2,1) &       \\
+4 & (2,1) & (5,1)\\
+5 & (2,1) & (4,1)\\
+\bottomrule
+\end{array}
+\]
+Every displayed set avoids $T$ and is private to its row.
+Indeed another owner could meet it in a face only through
+a cross equality with the same cross omission, excluded by
+$j\ne l$. Options of the same row touch since their table
+entries have a common coordinate.
+
+The option at row 3 conflicts with the first choice at each of
+rows 1 and 2, forcing their second choices. Those choices exclude
+the first choices at rows 4 and 5, respectively. Their remaining
+choices conflict with each other. These are precisely the two
+transpositions from Section~3.
+
+Without $T$ a packing takes at most one member per row, counting
+the row itself. With $T$ it takes no row itself and the preceding
+argument prevents it taking five options. Thus the original
+packing of five rows is maximum. Adjoining a common set of
+$k-5$ points preserves the example in every rank $k\ge5$.
+The family itself satisfies the covering bound, even by buying
+one face per member, since $15\le5(k-1)$.
+
+\newsec{10}{Verification and provenance}
+The proofs above are independent of computation. Source, PDF,
+the orientation algorithm, a direct cover implementation and
+the finite checks are available at
+
+\begin{center}
+\repo
+\end{center}
+
+\heading{Choice test}
+On five owner labels using only internal symbols, a menu of two
+options at one row is specified by the slot held fixed, the
+fixed symbol and two of the other three symbols. There are
+$2\cdot4\cdot3=24$ menus. By permuting the other four indices
+and interchanging the last two slots everywhere, one can fix the
+first menu. This preserves the contact rule. The program checks
+all $24^4=331\,776$ resulting assignments, translating the
+selected codes back to sets and checking their intersections.
+It encounters 1,040 components with two branch vertices.
+
+\heading{Cover test}
+On $k+2$ points, packings correspond to matchings of complementary
+pairs, so for each size a single prescribed packing suffices
+up to a relabelling. The program enumerates the families containing
+that packing as a maximum packing. The nonempty cases number
+274 for $k=3$ and 4,981 for $k=4$, summed over packing sizes.
+Every constructed cover is checked by direct inclusion. Additional
+examples exercise both kinds of donors.
+
+\heading{Reproduction}
+Run \texttt{python3 -B checks/verify.py} from the repository root.
+It compares the output to the archived record. The example in
+Section~9 is tested by all sixteen choices. Separate negative
+controls check malformed menus and changes to the example.
+
+\heading{Authorship}
+Javi Lopez directed the investigation and used OpenAI Codex
+extensively for the mathematical arguments, literature searches,
+implementation, tests, and preparation and revision of the text.
+The author takes responsibility for the result.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erdős--Sauer problem}, 12 December 2026.
+\bibitem{multi} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{four} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-link-covers/blob/055b73d370aba5a876f3db7c966438d5b02333a7/paper.pdf}{Pair covers of triples and triple covers of four-sets}.
+17 December 2026, Sections 10--11.
+\end{thebibliography}
+\endgroup
+\end{document}
